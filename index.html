@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saylani Welfare - Donations</title>
+  <meta name="description" content="Saylani Welfare Trust - Donate for relief, education, health and more.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand-green: #3bb34a;
+      --brand-green-dark: #2b8938;
+      --brand-blue: #1c7cd6;
+      --brand-blue-dark: #1561a6;
+      --bg: #f7faf9;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --card: #ffffff;
+      --border: #e5e7eb;
+      --success: #22c55e;
+      --warning: #f59e0b;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body { font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; color: var(--text); background: var(--bg); }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+
+    /* Top utility bar */
+    .topbar { background: #f3f4f6; color: #374151; font-size: 12px; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+    .topbar .flex { display: flex; align-items: center; justify-content: space-between; height: 34px; }
+    .flags { display: flex; gap: 12px; align-items: center; }
+    .flag { width: 20px; height: 14px; border-radius: 2px; background: #d1d5db; display: inline-block; position: relative; }
+    .flag.us { background: linear-gradient(0deg,#b91c1c 0 50%,#1d4ed8 50%); }
+    .flag.gb { background: linear-gradient(135deg,#1f2937 25%,#ef4444 0 50%,#1f2937 0 75%,#ef4444 0); }
+    .flag.ca { background: linear-gradient(90deg,#ef4444 0 33%,#fff 33% 66%,#ef4444 66%); border: 1px solid #e5e7eb; }
+    .flag.tr { background: #ef4444; }
+    .lang { background: #fff; border: 1px solid var(--border); padding: 4px 10px; border-radius: 6px; }
+
+    /* Header */
+    header { background: #fff; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .logo { display: flex; align-items: center; gap: 10px; }
+    .logo svg { width: 40px; height: 40px; }
+    .logo strong { font-size: 20px; color: var(--brand-green-dark); }
+    nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
+    nav a { color: #374151; font-weight: 500; }
+    nav a:hover { color: var(--brand-blue); }
+    .cta { display: flex; gap: 10px; align-items: center; }
+    .btn { border: 1px solid transparent; background: var(--brand-blue); color: #fff; padding: 10px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    .btn.secondary { background: #fff; color: var(--brand-blue); border-color: var(--brand-blue); }
+    .btn.green { background: var(--brand-green); }
+    .dashboard-btn { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--border); padding: 8px 12px; border-radius: 999px; color: #374151; }
+    .avatar { width: 26px; height: 26px; border-radius: 50%; background: #e5e7eb; display: inline-block; }
+
+    /* Hero spacing */
+    .spacer { height: 18px; }
+
+    /* Donation grid */
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    @media (max-width: 1100px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 800px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; box-shadow: 0 2px 4px rgba(0,0,0,0.03); }
+    .card.center { display: grid; place-items: center; text-align: center; padding: 28px 18px; }
+    .card h4 { margin: 12px 0 0; font-size: 15px; font-weight: 600; }
+    .icon { width: 74px; height: 74px; border-radius: 14px; background: linear-gradient(135deg,#e6f9eb,#e7f2ff); display: grid; place-items: center; border: 1px solid var(--border); }
+    .icon svg { width: 40px; height: 40px; }
+
+    /* General Donation special card */
+    .donate-card { padding: 16px; }
+    .donate-card .title { font-weight: 700; color: #374151; margin-bottom: 8px; }
+    .amount-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
+    .amount-row input { width: 100%; padding: 12px 10px; border: 1px solid var(--border); border-radius: 10px; outline: none; }
+    .amount-row .rs { padding: 10px 12px; background:#f3f4f6; border:1px solid var(--border); border-radius:10px; font-weight:600; }
+    .donate-card .type { display:flex; gap:12px; margin: 10px 0; }
+    .chip { display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border:1px solid var(--border); border-radius:999px; font-size:13px; cursor:pointer; }
+    .chip input { accent-color: var(--brand-blue); }
+    .quick-btn { width: 100%; background: var(--brand-blue); color:#fff; border:none; padding: 12px; border-radius: 10px; font-weight:700; cursor:pointer; }
+    .quick-btn:hover { background: var(--brand-blue-dark); }
+
+    /* FAQ */
+    .section-title { text-align:center; font-weight:800; letter-spacing:0.2px; margin: 48px 0 16px; color:#1f2937; }
+    .accordion { background:#fff; border:1px solid var(--border); border-radius:12px; overflow:hidden; }
+    .acc-item { border-top:1px solid var(--border); }
+    .acc-item:first-child { border-top:0; }
+    .acc-btn { width:100%; background:#fff; border:0; text-align:left; padding:16px; font-weight:600; cursor:pointer; display:flex; align-items:center; justify-content:space-between; }
+    .acc-panel { max-height:0; overflow:hidden; transition:max-height .25s ease; background:#fafafa; border-top:1px solid var(--border); }
+    .acc-panel .inner { padding:16px; color:#374151; }
+
+    /* Newsletter */
+    .newsletter { background: linear-gradient(180deg, rgba(59,179,74,0.1), rgba(28,124,214,0.08)); padding: 36px 0; margin: 26px 0 40px; border: 1px solid var(--border); }
+    .newsletter .wrap { display:grid; gap:14px; }
+    .newsletter input { width:100%; padding: 14px 12px; border:1px solid var(--border); border-radius:10px; }
+    .newsletter .btn { width: 240px; justify-self: center; }
+
+    /* Footer */
+    footer { background:#0b1727; color:#cbd5e1; padding-top: 28px; }
+    .footer-top { display:grid; grid-template-columns: 1.2fr 1fr 1fr 1.2fr; gap: 32px; padding: 0 0 22px; }
+    @media (max-width: 900px) { .footer-top { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .footer-top { grid-template-columns: 1fr; } }
+    .footer-logo { display:flex; align-items:center; gap:10px; color:#e2e8f0; font-weight:800; }
+    .social { display:flex; gap:10px; margin: 14px 0; }
+    .social a { width:36px; height:36px; display:grid; place-items:center; border-radius:8px; background:#0f2138; border:1px solid #1f2f46; }
+    .footer-col h5 { margin: 0 0 10px; color:#e5e7eb; font-size:14px; letter-spacing:.3px; }
+    .footer-col a { display:block; color:#a7b0bf; margin: 8px 0; font-size:14px; }
+    .badges { display:flex; gap:16px; align-items:center; flex-wrap: wrap; margin-top: 14px; }
+    .badge { display:flex; align-items:center; gap:10px; border:1px dashed #3b4b68; padding:10px 12px; border-radius:10px; }
+    .footer-bottom { border-top:1px solid #263247; margin-top: 20px; padding: 14px 0 20px; text-align:center; font-size: 13px; color:#8aa0b9; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <div class="flex">
+        <div>International donors, visit our site.</div>
+        <div class="flags">
+          <span class="flag us" title="USA"></span>
+          <span class="flag gb" title="UK"></span>
+          <span class="flag ca" title="Canada"></span>
+          <span class="flag tr" title="Turkey"></span>
+          <span class="lang">English</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="24" cy="24" r="22" stroke="#3bb34a" stroke-width="3"/>
+          <path d="M12 26c5 0 7-8 12-8s7 8 12 8" stroke="#1c7cd6" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <strong>Saylani Welfare</strong>
+      </a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#media">Media</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+          <li><a href="#bank">Bank Details</a></li>
+          <li><a href="#sites">Other Websites</a></li>
+        </ul>
+      </nav>
+      <div class="cta">
+        <a class="dashboard-btn" href="#dashboard"><span class="avatar"></span> Donor Dashboard</a>
+        <button class="btn secondary">Be a Sponsor</button>
+        <button class="btn green">Donate Now</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="spacer"></div>
+
+  <main class="container" id="main">
+    <section class="grid" aria-label="Donation Options">
+      <!-- General Donation card -->
+      <div class="card donate-card">
+        <div class="title">General Donation</div>
+        <div class="amount-row" aria-label="Enter amount in PKR">
+          <input type="number" inputmode="numeric" placeholder="Amount (Rs.)" aria-label="Amount in Rupees">
+          <div class="rs">Rs.</div>
+        </div>
+        <div class="type" role="group" aria-labelledby="donation-type">
+          <label class="chip"><input type="radio" name="dtype" checked> Sadaqah</label>
+          <label class="chip"><input type="radio" name="dtype"> Zakat</label>
+        </div>
+        <button class="quick-btn">Quick Donate</button>
+      </div>
+
+      <!-- Tiles -->
+      <div class="card center">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#3bb34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21C12 21 4 13 4 8a4 4 0 0 1 8 0"/><path d="M12 21s8-8 8-13a4 4 0 0 0-8 0"/></svg>
+        </div>
+        <h4>Flood Relief</h4>
+      </div>
+      <div class="card center">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1c7cd6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 22V12h6v10"/></svg>
+        </div>
+        <h4>Gaza support fund</h4>
+      </div>
+      <div class="card center">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8c-1.5 0-2-2-4-2s-2.5 2-4 2-2-2-4-2-2.5 2-4 2-2-2-4-2"/><path d="M22 17c-1.5 0-2-2-4-2s-2.5 2-4 2-2-2-4-2-2.5 2-4 2-2-2-4-2"/></svg>
+        </div>
+        <h4>Sadaqah/Aqiqah Animal</h4>
+      </div>
+
+      <div class="card center">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M4 19v-6l8-5 8 5v6l-8 5-8-5z"/></svg>
+        </div>
+        <h4>Saylani Old Age Home</h4>
+      </div>
+      <div class="card center">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1c7cd6" stroke-width="2"><path d="M5 22V5l7-3 7 3v17"/><path d="M3 22h18"/></svg>
+        </div>
+        <h4>Donate For Childs Education</h4>
+      </div>
+      <div class="card center">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><path d="M4 12h16"/><path d="M8 12v8a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-8"/></svg>
+        </div>
+        <h4>Welfare</h4>
+      </div>
+      <div class="card center">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1c7cd6" stroke-width="2"><path d="M12 20V4m-7 8h14"/></svg>
+        </div>
+        <h4>Education</h4>
+      </div>
+
+      <div class="card center">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M12 21C12 21 4 13 4 8a4 4 0 0 1 8 0"/><path d="M12 21s8-8 8-13a4 4 0 0 0-8 0"/></svg>
+        </div>
+        <h4>Saylani Children's Hospital</h4>
+      </div>
+      <div class="card center">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2"><path d="M4 10h16"/><path d="M10 4v16"/></svg>
+        </div>
+        <h4>Medical</h4>
+      </div>
+      <div class="card center">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2"><path d="M20 7H4l8 5 8-5z"/><path d="M4 7v10h16V7"/></svg>
+        </div>
+        <h4>Fitra, Fidya, Kaffara</h4>
+      </div>
+      <div class="card center">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-3.5 6.88L12 22l-5.5-3.62A8.38 8.38 0 0 1 3 11.5V5l9-3 9 3z"/></svg>
+        </div>
+        <h4>Sadaqah & Zakat</h4>
+      </div>
+
+      <div class="card center">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2"><path d="M12 1v22"/><path d="M17 6H9a4 4 0 0 0 0 8h8a4 4 0 0 0 0-8z"/></svg>
+        </div>
+        <h4>Sadaqah Jariyah</h4>
+      </div>
+      <div class="card center">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h7"/></svg>
+        </div>
+        <h4>Other Donation</h4>
+      </div>
+    </section>
+
+    <h2 class="section-title">Donation FAQs</h2>
+    <section class="accordion" aria-label="Donation FAQs">
+      <div class="acc-item">
+        <button class="acc-btn" aria-expanded="false">What is meant by Recurring donation?<span>+</span></button>
+        <div class="acc-panel"><div class="inner">Recurring donations are auto-charged on a periodic basis. The first payment is charged immediately; subsequent payments are charged at the selected interval.</div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" aria-expanded="false">What is Be A Sponsor?<span>+</span></button>
+        <div class="acc-panel"><div class="inner">Be A Sponsor lets you continually support a cause such as education, meals or medical care with monthly contributions.</div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" aria-expanded="false">Can I get a tax exemption certificate?<span>+</span></button>
+        <div class="acc-panel"><div class="inner">Yes, eligible donations receive a certificate. After donating, use your receipt to request one from our team.</div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" aria-expanded="false">Can I cancel recurring donation subscription?<span>+</span></button>
+        <div class="acc-panel"><div class="inner">You can cancel anytime from your donor dashboard, and the next payment will not be charged.</div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" aria-expanded="false">How will I be notified when payment is charged?<span>+</span></button>
+        <div class="acc-panel"><div class="inner">We send an email confirmation on every successful payment. You can also view your history in the dashboard.</div></div>
+      </div>
+    </section>
+
+    <section class="newsletter">
+      <div class="container">
+        <div class="wrap">
+          <h2 class="section-title" style="margin:0">Saylani Guide</h2>
+          <div style="max-width:640px; margin:0 auto; display:grid; grid-template-columns: 1fr auto; gap:10px;">
+            <input type="email" placeholder="Enter e-Mail Address" aria-label="Email">
+            <button class="btn" type="button">Subscribe</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-top">
+      <div>
+        <div class="footer-logo">
+          <svg width="40" height="40" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="24" cy="24" r="22" stroke="#3bb34a" stroke-width="3"/>
+            <path d="M12 26c5 0 7-8 12-8s7 8 12 8" stroke="#1c7cd6" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          Saylani Welfare
+        </div>
+        <div class="social">
+          <a href="#" aria-label="Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7h-2.4V12h2.4V9.7c0-2.4 1.4-3.7 3.6-3.7 1 0 2 .2 2 .2v2.2h-1.1c-1.1 0-1.5.7-1.5 1.4V12h2.6l-.4 2.9h-2.2v7A10 10 0 0 0 22 12"/></svg>
+          </a>
+          <a href="#" aria-label="Twitter">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 7.3a6.5 6.5 0 0 1-2 .8 3.3 3.3 0 0 0-5.7 2.2v.7A9.3 9.3 0 0 1 4 6.8s-3 6.8 3.8 9.8a9.7 9.7 0 0 1-5.8 1.8c6.8 3.6 15.3 0 15.3-8.4v-.4a5.9 5.9 0 0 0 2.3-2.3z"/></svg>
+          </a>
+          <a href="#" aria-label="YouTube">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M10 15l5.2-3L10 9v6z"/><path d="M21.6 7.2A3 3 0 0 0 19.5 5C17.7 4.5 12 4.5 12 4.5s-5.7 0-7.5.5A3 3 0 0 0 2.4 7.2 31 31 0 0 0 2 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.8.5 7.5.5 7.5.5s5.7 0 7.5-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 22 12a31 31 0 0 0-.4-4.8z"/></svg>
+          </a>
+          <a href="#" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm6-1.3a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>
+          </a>
+        </div>
+        <div class="badges">
+          <div class="badge">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="#60a5fa"><path d="M12 2l9 4v6c0 5-4 9-9 10C7 21 3 17 3 12V6l9-4z"/></svg>
+            <span>IP data powered by IPInfo</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>About</h5>
+        <a href="#">Introduction</a>
+        <a href="#">Chairman Message</a>
+        <a href="#">Annual Report</a>
+        <a href="#">Bank Details</a>
+      </div>
+      <div class="footer-col">
+        <h5>Explore</h5>
+        <a href="#">News</a>
+        <a href="#">Media</a>
+        <a href="#">Contact</a>
+        <a href="#">Donations</a>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <a href="mailto:info@saylaniwelfare.com">info@saylaniwelfare.com</a>
+        <a href="#">A-25, Bahadurabad, Karachi</a>
+        <div class="badges">
+          <div class="badge">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="#38bdf8"><circle cx="12" cy="12" r="10"/></svg>
+            <span>UBL Pay (Partner)</span>
+          </div>
+          <div class="badge">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="#f59e0b"><rect width="24" height="16" y="4" rx="4"/></svg>
+            <span>ACCA Approved</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">Copyright © 2025 by Saylani Welfare Intl Trust</div>
+    </div>
+  </footer>
+
+  <script>
+    // FAQ accordion
+    document.querySelectorAll('.acc-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var expanded = this.getAttribute('aria-expanded') === 'true';
+        document.querySelectorAll('.acc-btn').forEach(function(b){ b.setAttribute('aria-expanded','false'); });
+        document.querySelectorAll('.acc-panel').forEach(function(p){ p.style.maxHeight = 0; });
+        if(!expanded){
+          this.setAttribute('aria-expanded','true');
+          var panel = this.nextElementSibling; panel.style.maxHeight = panel.scrollHeight + 'px';
+        }
+      });
+    });
+  </script>
+
+  <!-- Dialogflow Messenger Chatbot -->
+  <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+  <df-messenger
+    intent="WELCOME"
+    chat-title="Portfolios"
+    agent-id="ffd1d177-24f1-4bfa-8cf2-1fa03b498c31"
+    language-code="en"
+  ></df-messenger>
+</body>
+</html>
+
+
